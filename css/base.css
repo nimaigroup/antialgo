@@ -217,12 +217,13 @@ body {
 
 /* White reading paper: centered block on desktop, left-justified body text inside */
 .aa-reading-paper {
-  position: relative;
-  width: 100%;
-  background-color: var(--aa-light-ground);
-  color: var(--aa-ink-light);
-  padding-bottom: clamp(32px, 4vh, 48px);
-  z-index: 12;
+    position: relative;
+    width: 100%;
+    background-color: var(--aa-light-ground);
+    color: var(--aa-ink-light);
+    font-family: var(--aa-sans);
+    padding-bottom: clamp(32px, 4vh, 48px);
+    z-index: 12;
 }
 
 .aa-prose-container {
