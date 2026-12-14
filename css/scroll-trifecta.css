@@ -1,0 +1,88 @@
+.aa-gradient-band {
+  position: relative;
+  width: 100%;
+  height: 36vh;
+  min-height: 220px;
+  background: linear-gradient(
+    to bottom,
+    var(--aa-dark-ground) 0%,
+    #2b2d34 45%,
+    #c8c9cd 82%,
+    var(--aa-light-ground) 100%
+  );
+  z-index: 10;
+}
+
+.aa-trifecta-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 14;
+}
+
+.aa-trifecta-mask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.aa-trifecta-wordmark {
+  position: fixed;
+  top: 50%;
+  left: 53%;
+  white-space: nowrap;
+  font-family: var(--aa-serif);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 14vw, 12.5rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--aa-ink-light);
+  opacity: 0;
+  transform: translate3d(-50%, -35%, 0) scale(0.95);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.aa-wordmark-prefix,
+.aa-wordmark-suffix {
+  display: inline-block;
+  opacity: 1;
+}
+
+.aa-trifecta-ia {
+  display: inline-block;
+}
+
+.aa-second-epigraph-stage {
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(48px, 10vh, 110px);
+}
+
+.aa-epigraph--secondary {
+  max-width: min(66ch, 100%);
+  text-align: center;
+  text-wrap: pretty;
+  font-style: italic;
+  font-size: clamp(1.18rem, 1.85vw, 1.55rem);
+  line-height: 1.65;
+  color: var(--aa-ink-light);
+}
+
+.aa-epigraph--secondary cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-style: normal;
+  font-size: 0.85em;
+  color: var(--aa-ink-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-trifecta-wordmark {
+    will-change: auto;
+  }
+}

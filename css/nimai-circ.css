@@ -1,0 +1,215 @@
+/* Single-circle + single-dot circumpunct ('circ') module */
+:root {
+  --nimai-circ-surface: rgba(248, 250, 252, 0.44);
+  --nimai-circ-border: #12151c;
+  --nimai-circ-dot: #12151c;
+  --nimai-circ-ink: #141820;
+  --nimai-circ-accent: #394867;
+  --nimai-circ-shadow: 0 4px 10px rgba(10, 14, 24, 0.36), 0 1px 3px rgba(10, 14, 24, 0.28);
+  --nimai-circ-bevel-ring: inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(18, 21, 28, 0.28);
+  --nimai-circ-bevel-dot: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 1px rgba(18, 21, 28, 0.4);
+  --nimai-circ-diameter: 42px;
+  --nimai-circ-flatten-height: 8.4px;
+  --nimai-circ-ring-width: 3px;
+  --nimai-circ-dot-size: 7px;
+  --nimai-circ-open-ms: 680ms;
+  --nimai-circ-close-ms: 920ms;
+  --nimai-circ-ease-open: cubic-bezier(0.22, 1, 0.36, 1);
+  --nimai-circ-ease-close: cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.nimai-circ-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 280ms var(--nimai-circ-ease-close), visibility 280ms var(--nimai-circ-ease-close);
+}
+
+.nimai-circ-wrap.is-visible {
+  opacity: 0.85;
+  visibility: visible;
+  transition: opacity 240ms var(--nimai-circ-ease-open), visibility 240ms var(--nimai-circ-ease-open);
+}
+
+.nimai-circ-trigger {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nimai-circ-diameter);
+  height: var(--nimai-circ-diameter);
+  padding: 0;
+  border-radius: 999px;
+  border: var(--nimai-circ-ring-width) solid var(--nimai-circ-border);
+  background-color: var(--nimai-circ-surface);
+  backdrop-filter: blur(2px);
+  box-shadow: var(--nimai-circ-shadow), var(--nimai-circ-bevel-ring);
+  color: var(--nimai-circ-ink);
+  font-family: var(--aa-sans, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+  cursor: pointer;
+  appearance: none;
+  overflow: hidden;
+  transform-origin: center center;
+  transition:
+    width var(--nimai-circ-close-ms) var(--nimai-circ-ease-close),
+    height 150ms var(--nimai-circ-ease-close),
+    padding-inline var(--nimai-circ-close-ms) var(--nimai-circ-ease-close),
+    transform 135ms var(--nimai-circ-ease-close),
+    border-color 260ms var(--nimai-circ-ease-close),
+    background-color 260ms var(--nimai-circ-ease-close);
+}
+
+.nimai-circ-trigger.is-morphed {
+  width: auto;
+  min-width: var(--nimai-circ-diameter);
+  padding-inline: 18px;
+  transition:
+    width var(--nimai-circ-open-ms) var(--nimai-circ-ease-open),
+    height 140ms var(--nimai-circ-ease-open),
+    padding-inline var(--nimai-circ-open-ms) var(--nimai-circ-ease-open),
+    transform 135ms var(--nimai-circ-ease-open),
+    border-color 240ms var(--nimai-circ-ease-open),
+    background-color 240ms var(--nimai-circ-ease-open);
+}
+
+/* Whole-unit ~20% vertical height squash around vertical center */
+.nimai-circ-trigger.is-flattening {
+  height: var(--nimai-circ-diameter);
+  transform-origin: center center;
+  transform: scaleY(0.2);
+  transition:
+    width var(--nimai-circ-open-ms) var(--nimai-circ-ease-open),
+    padding-inline var(--nimai-circ-open-ms) var(--nimai-circ-ease-open),
+    transform 135ms var(--nimai-circ-ease-close),
+    border-color 240ms var(--nimai-circ-ease-open),
+    background-color 240ms var(--nimai-circ-ease-open);
+}
+
+.nimai-circ-trigger.is-flattening .nimai-circ__dot {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scaleX(0.85);
+}
+
+.nimai-circ-trigger:hover,
+.nimai-circ-trigger:focus-visible {
+  border-color: var(--nimai-circ-accent);
+  outline: none;
+}
+
+/* Center dot stays dead-center when open as menu; transitions into section header on scroll pill */
+.nimai-circ__dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--nimai-circ-dot-size);
+  height: var(--nimai-circ-dot-size);
+  border-radius: 50%;
+  background-color: var(--nimai-circ-dot);
+  box-shadow: var(--nimai-circ-bevel-dot);
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  transition: transform 360ms var(--nimai-circ-ease-close), opacity 260ms var(--nimai-circ-ease-close);
+  pointer-events: none;
+}
+
+.nimai-circ-trigger.is-header-morph .nimai-circ__dot {
+  transform: translate(-50%, -50%) scale(0.12);
+  opacity: 0;
+  transition: transform 340ms var(--nimai-circ-ease-open), opacity 240ms var(--nimai-circ-ease-open);
+}
+
+.nimai-circ__label {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  transform: scale(0.94);
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    max-width var(--nimai-circ-close-ms) var(--nimai-circ-ease-close),
+    opacity 720ms var(--nimai-circ-ease-close),
+    transform var(--nimai-circ-close-ms) var(--nimai-circ-ease-close);
+}
+
+.nimai-circ-trigger.is-morphed .nimai-circ__label {
+  max-width: 320px;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    max-width var(--nimai-circ-open-ms) var(--nimai-circ-ease-open),
+    opacity 540ms var(--nimai-circ-ease-open),
+    transform var(--nimai-circ-open-ms) var(--nimai-circ-ease-open);
+}
+
+.nimai-circ__drawer {
+  pointer-events: auto;
+  display: none;
+  min-width: 230px;
+  max-width: min(90vw, 340px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: var(--nimai-circ-ring-width) solid var(--nimai-circ-border);
+  background-color: rgba(248, 250, 252, 0.9);
+  box-shadow: var(--nimai-circ-shadow);
+  color: var(--nimai-circ-ink);
+  font-family: var(--aa-sans, sans-serif);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.nimai-circ__drawer.is-open {
+  display: block;
+}
+
+.nimai-circ__nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nimai-circ__nav-link {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--nimai-circ-ink);
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nimai-circ__nav-link:hover,
+.nimai-circ__nav-link:focus-visible {
+  background-color: rgba(57, 72, 103, 0.14);
+  color: var(--nimai-circ-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nimai-circ-wrap,
+  .nimai-circ-trigger,
+  .nimai-circ__dot,
+  .nimai-circ__label {
+    transition: none;
+  }
+}

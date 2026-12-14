@@ -1,189 +1,117 @@
-/**
- * Created by RA on 5/19/2017.
- */
+import { initScrollTrifecta } from "./scroll-trifecta.js";
+import { initNimaiCirc } from "./nimai-circ.js";
 
-var $debug = true;
-
-var $bgImage = document.getElementById("bgImage");
-var $bgImg_1 = "images/bg/bg_1.jpg";
-var $bgImg_2 = "images/bg/bg_2.jpg";
-var $bgImg_3 = "images/bg/bg_3.jpg";
-
-var $jsLinks = [
-    'js/TweenMax.min.js'
-    ,'js/screenfull.min.js'
-    // ,'js/twitterFetcher_min.js'
-    // ,'js/scrollreveal.min.js'
+const SECTIONS = [
+    { id: "sec-abstract-premise", label: "Abstract & Executive Premise", shortLabel: "Abstract & Premise" },
+    {
+        id: "sec-philosophical-musicological",
+        label: "Philosophical & Musicological Foundations",
+        shortLabel: "Philosophy & Foundations"
+    },
+    {
+        id: "sec-album-experiment-frontier",
+        label: "The Album, The Experiment, and the Frontier Challenge",
+        shortLabel: "Album, Experiment, Frontier"
+    },
+    {
+        id: "sec-theoretical-analysis",
+        label: "Theoretical Analysis — The Improvisational Alignment Gap",
+        shortLabel: "Improvisational Alignment Gap"
+    },
+    {
+        id: "sec-conclusion-future",
+        label: "Conclusion & Future Directions",
+        shortLabel: "Conclusion & Future"
+    },
+    {
+        id: "sec-about-creator",
+        label: "About the Creator",
+        shortLabel: "About the Creator"
+    }
 ];
 
-// trace for consistent console logging
-function trace(value) {
-    if ($debug === true) {
-        console.log('<<< ', value, ' >>>')
+const progressHairline = document.querySelector("[data-progress-hairline]");
+const progressFill = document.querySelector("[data-progress-fill]");
+const readingPaper = document.querySelector("[data-reading-paper]");
+
+function updateScrollHairline() {
+    if (!progressFill) return;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+    if (progressHairline && readingPaper) {
+        const paperRect = readingPaper.getBoundingClientRect();
+        const inWhiteSection = paperRect.top <= window.innerHeight * 0.35;
+        progressHairline.classList.toggle("is-reading", inWhiteSection);
     }
 }
 
-function init() {
-    trace('init');
-    loadJS($jsLinks);
-    // fullScreen();
+function getSecondEpigraphScrollTarget(targetEl, centerOffsetPx = 0) {
+    const rect = targetEl.getBoundingClientRect();
+    const viewportH = window.innerHeight || document.documentElement.clientHeight || 900;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(0, doc.scrollHeight - viewportH);
+    const elementCenterDocY = window.scrollY + rect.top + rect.height * 0.5;
+    const desiredScrollY = elementCenterDocY - viewportH * 0.5 + centerOffsetPx;
+    return Math.min(maxScroll, Math.max(0, desiredScrollY));
 }
 
-function start() {
-    trace('start');
-    // document.documentElement.requestFullscreen();
-    loadBackVid();
-    slideShow("intro-bg",16,4,1,0);
-    // document.getElementById('heartcoreLogo').addEventListener('click', screenfullBtn);
-    // hideAddressBar();
-
-}
-
-function loadBackVid() {
-    TweenMax.to("#bgvid", 1.7, {
-        y : 0,
-        opacity : 0.3,
-        scale : 1,
-        ease : Power2.easeOut
-    }, 0.7);
-    return "BackVid LOADED";
-}
-
-function fullScreen () {
-    trace('fullscreen INIT');
-    window.addEventListener("load",function() {
-        // Set a timeout...
-        setTimeout(function(){
-            // Hide the address bar!
-            window.scrollTo(0, 1);
-        }, 0);
+document.addEventListener("DOMContentLoaded", () => {
+    initScrollTrifecta({
+        stageSelector: "[data-trifecta-stage]",
+        wordmarkSelector: "[data-trifecta-wordmark]",
+        iaSelector: "[data-trifecta-ia]",
+        secondEpigraphSelector: "[data-second-epigraph]",
+        minWatermarkOpacity: 0.03,
+        maxWatermarkOpacity: 0.06
     });
-}
 
+    const circ = initNimaiCirc({
+        rootSelector: "#nimaiCircRoot",
+        sections: SECTIONS,
+        homeHref: "#top",
+        homeLabel: "Home",
+        pdfHref: "assets/docs/antialgo-scientific-white-paper.pdf",
+        prosePdfHref: "assets/docs/antialgo-prose-white-paper.pdf"
+    });
 
+    const scrollCue = document.querySelector(".aa-scroll-cue");
+    const secondEpigraph = document.querySelector("[data-second-epigraph]");
+    if (scrollCue && secondEpigraph) {
+        scrollCue.addEventListener("click", (event) => {
+            event.preventDefault();
+            const prefersReducedMotion =
+                window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const top = getSecondEpigraphScrollTarget(secondEpigraph, -16);
+            window.scrollTo({
+                top,
+                behavior: prefersReducedMotion ? "auto" : "smooth"
+            });
+        });
+    }
 
-function screenfullBtn() {
-    trace('screenfullBtn INIT');
-    screenfull.toggle();
-}
-
-function hideAddressBar() {
-    trace('hideAddressBar INIT');
-    {
-        if (!window.location.hash) {
-            if (document.height < window.outerHeight) {
-                document.body.style.height = (window.outerHeight + 50) + 'px';
+    let lastSectionId = "";
+    function syncActiveSection() {
+        const midY = window.innerHeight * 0.45;
+        for (const sec of SECTIONS) {
+            const el = document.getElementById(sec.id);
+            if (!el) continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= midY && rect.bottom >= 80) {
+                if (sec.id !== lastSectionId) {
+                    lastSectionId = sec.id;
+                    circ.setActiveSection(sec);
+                }
+                break;
             }
-
-            setTimeout(function () {
-                window.scrollTo(0, 1);
-            }, 50);
         }
     }
-}
 
-window.addEventListener("load", function(){ if(!window.pageYOffset){ hideAddressBar(); } } );
-window.addEventListener("orientationchange", hideAddressBar );
-
-// ====================================
-//     FULL BACKGROUND SLIDE SHOW
-//     VANILLA JS & GSAP
-//     Example Call:
-//     slideShow("intro-bg",10,1.3,0.5,0);
-// ====================================
-
-
-
-var $slides;
-// var $slides = document.getElementsByClassName("intro-bg"); //slides
-var currentSlide = 0; //keep track on the current slide
-var stayTime; //time the slide stays
-var slideTime; //fade in / fade out time
-var alphaSet;
-
-function slideShow(slideClass,sTime,tTime,alpha,current) {
-    $slides = document.getElementsByClassName(slideClass); //slides
-    currentSlide = current; //keep track on the current slide
-    stayTime = sTime; //time the slide stays
-    slideTime = tTime; //fade in / fade out time
-    alphaSet = alpha;
-
-    TweenLite.set($slides, {autoAlpha:0, onComplete: function(){
-            TweenLite.to($slides[currentSlide],(slideTime*2), {autoAlpha:alphaSet});	//show first image
-            TweenLite.delayedCall(stayTime, nextSlide); //start the slideshow
-        }});	//hide all images
-
-}
-function nextSlide() {
-    TweenLite.to($slides[currentSlide], slideTime, {
-        autoAlpha: 0,
-        className: "-=bg-active"
-    }); //fade out the old slide
-    currentSlide = ++currentSlide % $slides.length; //find out which is the next slide
-    TweenLite.to($slides[currentSlide], slideTime, {
-        autoAlpha: alphaSet,
-        className: "+=bg-active"
-    }); //fade in the next slide
-    TweenLite.delayedCall(stayTime, nextSlide); //wait a couple of seconds before next slide
-}
-
-
-//======================================
-//========= CUSTOM FUNCTIONS =============
-//======================================
-
-function loadJS(link) {
-    loadScripts(link,function(){
-        trace('Scripts loaded');
-        start();
-    });
-}
-
-function loadScripts(array,callback){
-    var loader = function(src,handler){
-        var script = document.createElement("script");
-        script.src = src;
-        script.onload = script.onreadystatechange = function(){
-            script.onreadystatechange = script.onload = null;
-            handler();
-        }
-        var head = document.getElementsByTagName("head")[0];
-        (head || document.body).appendChild( script );
-    };
-    (function run(){
-        if(array.length!=0){
-            loader(array.shift(), run);
-        }else{
-            callback && callback();
-        }
-    })();
-}
-
-function once(fn, context) {
-    var result;
-
-    return function() {
-        if(fn) {
-            result = fn.apply(context || this, arguments);
-            fn = null;
-        }
-        return result;
-    };
-}
-
-// Usage
-var canOnlyFireOnce = once(function() {
-    console.log('Fired!');
+    window.addEventListener("scroll", updateScrollHairline, { passive: true });
+    window.addEventListener("scroll", syncActiveSection, { passive: true });
+    window.addEventListener("resize", updateScrollHairline, { passive: true });
+    updateScrollHairline();
+    syncActiveSection();
 });
-
-// canOnlyFireOnce(); // "Fired!"
-// canOnlyFireOnce(); // nada
-
-
-// ======================================
-
-
-
-
-
-window.addEventListener('load', init);

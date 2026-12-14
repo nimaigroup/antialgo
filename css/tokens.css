@@ -1,0 +1,23 @@
+:root {
+  /* Core surfaces & inks */
+  --aa-dark-ground: #0b0c0f;
+  --aa-light-ground: #fafaf8;
+  --aa-ink-dark: #f2f3f5;
+  --aa-ink-muted: #b6bcc8;
+  --aa-ink-light: #16181d;
+  --aa-ink-subtle: #4e5562;
+  --aa-rule-light: rgba(22, 24, 29, 0.14);
+
+  /* Typography & centered desktop reading measure */
+  --aa-serif: "Times New Roman", Georgia, "Liberation Serif", serif;
+  --aa-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --aa-measure: 68ch;
+  --aa-container-max: min(88vw, 820px);
+
+  /* Opener & logo geometry */
+  --aa-logo-ref-w: 2501;
+  --aa-logo-ref-h: 618;
+  --aa-logo-desktop-max: clamp(720px, 68vw, 1180px);
+  --aa-hero-top-pad: clamp(36px, 6.5vh, 92px);
+  --aa-hero-side-pad: clamp(20px, 5vw, 96px);
+}
