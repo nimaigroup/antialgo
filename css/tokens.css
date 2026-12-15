@@ -12,7 +12,7 @@
   --aa-serif: "Times New Roman", Georgia, "Liberation Serif", serif;
   --aa-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --aa-measure: 68ch;
-  --aa-container-max: min(88vw, 820px);
+  --aa-container-max: min(108vw, 820px);
 
   /* Opener & logo geometry */
   --aa-logo-ref-w: 2501;
