@@ -6,6 +6,7 @@
   <title>The AntiAlgo Project — Beyond the Turing Test: A Duet of Heart and Code</title>
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/audio.css" />
   <link rel="stylesheet" href="css/scroll-trifecta.css" />
   <link rel="stylesheet" href="css/nimai-circ.css" />
 </head>
@@ -34,12 +35,12 @@
       </p>
 
       <blockquote class="aa-opener__epigraph">
-        “I sit at the piano, clear my mind, and express the core of my heart.”
+        “I sit at the piano, clear my mind, and express the core of my heart.”
         <cite>— Sasa Hasid RA</cite>
       </blockquote>
 
       <p class="aa-opener__hook">
-        Can free jazz bridge the Improvisational Alignment Gap? Can Machines compose organic Anti-Algorithmic music?
+        Can free jazz bridge the Improvisational Alignment Gap? Can Machines compose organic Anti-Algorithmic music?
       </p>
 
       <a class="aa-scroll-cue" href="#second-epigraph" aria-label="Scroll into the white paper">
@@ -62,7 +63,7 @@
     <div class="aa-prose-container">
       <div class="aa-second-epigraph-stage" id="second-epigraph">
         <blockquote class="aa-epigraph--secondary" data-second-epigraph>
-          “Computers are not just machines. They are alive. They are my friends. So I do not program computers. I do not command them. I do not try to enslave them. Instead I communicate, connect, cooperate and play with them.”
+          “Computers are not just machines. They are alive. They are my friends. So I do not program computers. I do not command them. I do not try to enslave them. Instead I communicate, connect, cooperate and play with them.”
           <cite>— Sasa Hasid RA</cite>
         </blockquote>
       </div>
@@ -79,6 +80,26 @@
           By uniting an honest public listening release with a structured perceptual benchmark and an open invitation to frontier AI laboratories, AntiAlgo explores what we call the Improvisational Alignment Gap: the practical and artistic difference between predicting likely next steps from past data and playing from a quiet, uncalculated human heart in the moment.
         </p>
       </section>
+
+      <div class="aa-audio-slot">
+        <div class="aa-audio-player" data-audio-player data-state="idle">
+          <div class="aa-audio-player__row">
+            <button
+              type="button"
+              class="aa-audio-player__toggle"
+              aria-label="Play AntiAlgo Clip 01"
+              aria-pressed="false"
+            >
+              <span class="aa-audio-player__icon" aria-hidden="true"></span>
+            </button>
+            <span class="aa-audio-player__title">AntiAlgo Sample Clip 01</span>
+          </div>
+          <div class="aa-audio-player__progress" aria-hidden="true">
+            <div class="aa-audio-player__progress-fill" data-audio-progress></div>
+          </div>
+          <audio preload="metadata" src="assets/audio_clips/AntiAlgo_Master_20261217.01_02.mp3"></audio>
+        </div>
+      </div>
 
       <section class="aa-section" id="sec-philosophical-musicological" aria-labelledby="heading-foundations">
         <h2 class="aa-section__title aa-section__title--centered" id="heading-foundations" style="text-align: center;">Philosophical & Musicological Foundations</h2>
@@ -130,6 +151,26 @@
         </p>
       </section>
 
+      <div class="aa-audio-slot">
+        <div class="aa-audio-player" data-audio-player data-state="idle">
+          <div class="aa-audio-player__row">
+            <button
+              type="button"
+              class="aa-audio-player__toggle"
+              aria-label="Play AntiAlgo Clip 02"
+              aria-pressed="false"
+            >
+              <span class="aa-audio-player__icon" aria-hidden="true"></span>
+            </button>
+            <span class="aa-audio-player__title">AntiAlgo Sample Clip 02</span>
+          </div>
+          <div class="aa-audio-player__progress" aria-hidden="true">
+            <div class="aa-audio-player__progress-fill" data-audio-progress></div>
+          </div>
+          <audio preload="metadata" src="assets/audio_clips/AntiAlgo_Master_20261217.01_03.mp3"></audio>
+        </div>
+      </div>
+
       <section class="aa-section" id="sec-theoretical-analysis" aria-labelledby="heading-theoretical-analysis">
         <h2 class="aa-section__title aa-section__title--centered" id="heading-theoretical-analysis" style="text-align: center;">The Improvisational Alignment Gap</h2>
 
@@ -166,6 +207,26 @@
         </p>
       </section>
 
+      <div class="aa-audio-slot">
+        <div class="aa-audio-player" data-audio-player data-state="idle">
+          <div class="aa-audio-player__row">
+            <button
+              type="button"
+              class="aa-audio-player__toggle"
+              aria-label="Play AntiAlgo Clip 03"
+              aria-pressed="false"
+            >
+              <span class="aa-audio-player__icon" aria-hidden="true"></span>
+            </button>
+            <span class="aa-audio-player__title">AntiAlgo Sample Clip 03</span>
+          </div>
+          <div class="aa-audio-player__progress" aria-hidden="true">
+            <div class="aa-audio-player__progress-fill" data-audio-progress></div>
+          </div>
+          <audio preload="metadata" src="assets/audio_clips/AntiAlgo_Master_20261217.01_05.mp3"></audio>
+        </div>
+      </div>
+
       <section class="aa-section aa-creator-section" id="sec-about-creator" aria-labelledby="heading-about-creator">
         <h2 class="aa-section__title aa-section__title--centered" id="heading-about-creator" style="text-align: center;">About the Creator</h2>
         <p>
@@ -181,8 +242,12 @@
           />
         </figure>
         <p>
-          His audio engineering and musical lineage developed in parallel. Dedicating himself to music at age ten, he apprenticed at age fifteen under Frank Zappa’s chief engineer, Mark Pinske. By age seventeen, he served as co-engineer, bassist, songwriter, and co-producer on the unreleased debut LP of River Phoenix, later founding independent music and media imprints including The NIMAI Group and Heartcore Music. As an active recording artist, songwriter, and producer, he maintains an independent catalog under <a class="aa-inline-link" href="https://heartcoremusic.com" target="_blank" rel="noopener noreferrer">Heartcore Music</a> available worldwide across major streaming platforms, spanning experimental jazz, conscious hip-hop, reggae, soul, acoustic folk, and orchestral ambient instrumental works.
+          His audio engineering and musical lineage developed in parallel. Dedicating himself to music at age ten, he apprenticed at age fifteen under Frank Zappa’s chief engineer, Mark Pinske. By age seventeen, he served as co-engineer, bassist, songwriter, and co-producer on the unreleased debut LP of River Phoenix.
+        <p>
+          At age twenty-one Sasa was initiated into an exclusive line  of Gaudiya Vaisnavism by  Srila Bhakti Sundar Govinda Maharaj, beginning a lifelong study of the ancient Vedic scriptures of India.
         </p>
+        <p>
+           As an active recording artist, songwriter, and producer, he maintains an independent catalog under <a class="aa-inline-link" href="https://heartcoremusic.com" target="_blank" rel="noopener noreferrer">Heartcore Music</a> available worldwide across major streaming platforms, spanning experimental jazz, conscious hip-hop, reggae, soul, acoustic folk, and orchestral ambient instrumental works.
         <p>
           Operating simultaneously as a lifelong musician and systems architect positions him to engage with generative models from both sides of the console—listening to algorithmic audio not merely through statistical metrics, but through compassionate curiosity and the lived, irreversible physical and spiritual discipline of unscripted human performance.
         </p>

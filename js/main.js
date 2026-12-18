@@ -1,4 +1,5 @@
 import { initScrollTrifecta } from "./scroll-trifecta.js";
+import { initAudioPlayers } from "./audio-players.js";
 import { initNimaiCirc } from "./nimai-circ.js";
 
 const SECTIONS = [
@@ -67,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
         minWatermarkOpacity: 0.03,
         maxWatermarkOpacity: 0.06
     });
-
+    initAudioPlayers();
     const circ = initNimaiCirc({
         rootSelector: "#nimaiCircRoot",
         sections: SECTIONS,
