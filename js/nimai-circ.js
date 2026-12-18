@@ -34,6 +34,7 @@ export function initNimaiCirc(options = {}) {
                 `<li><a class="nimai-circ__nav-link" href="#${sec.id}">${sec.shortLabel || sec.label}</a></li>`
             )
             .join("")}
+          <li class="nimai-circ__divider" aria-hidden="true"></li>
           <li><a class="nimai-circ__nav-link" href="${cfg.pdfHref}" download>Scientific White Paper (PDF)</a></li>
           <li><a class="nimai-circ__nav-link" href="${cfg.prosePdfHref}" download>Prose White Paper (PDF)</a></li>
         </ul>

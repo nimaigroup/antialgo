@@ -35,7 +35,7 @@
 }
 
 .nimai-circ-wrap.is-visible {
-  opacity: 0.85;
+  opacity: 0.98;
   visibility: visible;
   transition: opacity 240ms var(--nimai-circ-ease-open), visibility 240ms var(--nimai-circ-ease-open);
 }
@@ -166,16 +166,24 @@
   padding: 10px 14px;
   border-radius: 12px;
   border: var(--nimai-circ-ring-width) solid var(--nimai-circ-border);
-  background-color: rgba(248, 250, 252, 0.9);
+  background-color: rgba(248, 250, 252, 1);
   box-shadow: var(--nimai-circ-shadow);
   color: var(--nimai-circ-ink);
   font-family: var(--aa-sans, sans-serif);
-  font-size: 0.82rem;
+  font-size: 1rem;
   text-align: center;
 }
 
 .nimai-circ__drawer.is-open {
   display: block;
+
+  .nimai-circ__divider {
+    width: 100%;
+    height: 1px;
+    margin: 4px 0;
+    background-color: rgba(18, 21, 28, 0.16);
+    list-style: none;
+  }
 }
 
 .nimai-circ__nav-list {
